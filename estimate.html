@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Interactive Modular Kitchen & Wardrobe Studio | The Modular Makers</title>
-  <meta name="description" content="Select your kitchen or wardrobe layout, core board, and hardware, preview indicative finish themes from 500+ real shades, and get a transparent factory-direct estimate." />
+  <meta name="description" content="Select your kitchen or wardrobe layout, core board, and hardware, preview indicative finish themes from 500+ real shades, and unlock your transparent factory-direct estimate." />
   <link rel="icon" type="image/png" href="favicon.png" />
 
   <!-- Google Tag Manager -->
@@ -128,7 +128,7 @@
     .hero {
       background: linear-gradient(180deg, var(--charcoal) 0%, #262623 100%);
       color: #fff;
-      padding: 32px 20px 38px;
+      padding: 30px 20px 36px;
       text-align: center;
       border-bottom: 3px solid var(--gold);
     }
@@ -143,7 +143,7 @@
       text-transform: uppercase;
       padding: 5px 12px;
       border-radius: 99px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .hero h1 {
       font-size: clamp(1.65rem, 3.5vw, 2.45rem);
@@ -160,7 +160,7 @@
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 26px 20px 60px;
+      padding: 24px 20px 60px;
     }
 
     /* Interactive 15-Second Match Quiz Bar */
@@ -168,8 +168,8 @@
       background: #fff;
       border: 1.5px solid var(--gold);
       border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 24px;
+      padding: 15px 20px;
+      margin-bottom: 22px;
       box-shadow: var(--shadow);
     }
     .quiz-top {
@@ -294,6 +294,62 @@
       font-size: 1.15rem;
       font-weight: 700;
       color: var(--charcoal);
+    }
+
+    /* 1-Tap Jaipur Home Presets */
+    .home-preset-strip {
+      background: var(--gold-tint);
+      border: 1px solid rgba(200, 151, 58, 0.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .home-preset-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .home-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 600px) {
+      .home-preset-grid { grid-template-columns: 1fr; }
+    }
+    .preset-card-btn {
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-card-btn:hover { border-color: var(--gold); }
+    .preset-card-btn.active {
+      background: var(--charcoal);
+      border-color: var(--charcoal);
+      color: #fff;
+    }
+    .preset-card-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: block;
+    }
+    .preset-card-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .preset-card-btn.active .preset-card-sub {
+      color: var(--gold);
     }
 
     /* Mode Tabs */
@@ -574,7 +630,7 @@
       border-color: var(--gold);
     }
 
-    /* Lead Inputs */
+    /* Form Inputs */
     .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -605,10 +661,10 @@
       background: #FEF2F2 !important;
     }
     .field-error-msg {
-      color: var(--red);
+      color: #FCA5A5;
       font-size: 0.77rem;
       font-weight: 600;
-      margin-top: 4px;
+      margin-top: 5px;
     }
     .checkbox-row {
       display: flex;
@@ -746,6 +802,7 @@
       padding: 22px;
       box-shadow: 0 14px 34px rgba(28, 28, 26, 0.18);
       border: 1px solid rgba(200, 151, 58, 0.35);
+      scroll-margin-top: 84px;
     }
     .quote-top-row {
       display: flex;
@@ -773,13 +830,104 @@
     }
     .pin-btn:hover { background: rgba(200, 151, 58, 0.25); }
 
+    /* Locked Price State */
+    .locked-price-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px dashed rgba(200, 151, 58, 0.55);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 10px 0 8px;
+    }
+    .masked-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lock-pill {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: rgba(200, 151, 58, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(200, 151, 58, 0.45);
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    .locked-sub-hint {
+      font-size: 0.79rem;
+      color: #D4D0C8;
+      margin-top: 4px;
+    }
+
+    /* Unlocked Side-by-Side Showroom vs Factory Comparison */
+    .compare-price-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 10px;
+      margin: 12px 0 8px;
+    }
+    @media (max-width: 460px) {
+      .compare-price-grid { grid-template-columns: 1fr; }
+    }
+    .retail-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .retail-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #B8B3A8;
+      font-weight: 600;
+    }
+    .retail-amt {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #9E998E;
+      text-decoration: line-through;
+      margin-top: 4px;
+    }
+    .retail-note {
+      font-size: 0.71rem;
+      color: #9E998E;
+      margin-top: 2px;
+    }
+    .factory-box {
+      background: rgba(30, 107, 69, 0.22);
+      border: 1.5px solid #3D996B;
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .factory-label {
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #8CE0B5;
+      font-weight: 700;
+    }
     .quote-range {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      font-size: clamp(1.45rem, 2.5vw, 1.85rem);
       font-weight: 700;
       color: #fff;
-      margin: 6px 0 4px;
+      margin: 3px 0 2px;
+      line-height: 1.15;
     }
+    .factory-save-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #8CE0B5;
+    }
+
     .quote-sub {
       font-size: 0.8rem;
       color: #CFCBC2;
@@ -794,7 +942,7 @@
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 7px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     /* Gamified Meters */
@@ -865,9 +1013,78 @@
     .spec-line span:first-child { color: #B8B3A8; }
     .spec-line span:last-child { font-weight: 600; text-align: right; }
 
+    /* Unlock Gate Box Inside Quote Card */
+    .unlock-gate-box {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(200, 151, 58, 0.45);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .unlock-gate-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .unlock-gate-sub {
+      font-size: 0.77rem;
+      color: #D4D0C8;
+      margin-bottom: 11px;
+    }
+    .unlock-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 500px) {
+      .unlock-inputs { grid-template-columns: 1fr; }
+    }
+    .unlock-inputs input {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(200, 151, 58, 0.5);
+      color: var(--charcoal);
+      font-size: 0.88rem;
+      padding: 10px 11px;
+    }
+    .unlock-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 13px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .unlock-btn:hover { background: #d9a748; transform: translateY(-1px); }
+    .unlock-trust-note {
+      font-size: 0.72rem;
+      color: #B8B3A8;
+      text-align: center;
+      margin-top: 8px;
+    }
+
     .cta-stack {
       display: grid;
       gap: 9px;
+    }
+    .unlocked-badge {
+      background: rgba(30, 107, 69, 0.25);
+      border: 1px solid #3D996B;
+      color: #8CE0B5;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-align: center;
     }
     .wa-btn {
       display: flex;
@@ -916,6 +1133,62 @@
       font-size: 0.73rem;
       color: #9E998E;
       line-height: 1.4;
+    }
+
+    /* Sticky Mobile Bottom Bar (< 960px) */
+    .mobile-sticky-bar {
+      display: none;
+    }
+    @media (max-width: 960px) {
+      .mobile-sticky-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        background: var(--charcoal);
+        color: #fff;
+        border-top: 2px solid var(--gold);
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-shadow: 0 -6px 24px rgba(0,0,0,0.25);
+      }
+      .mob-bar-info {
+        display: flex;
+        flex-direction: column;
+      }
+      .mob-bar-main {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .mob-bar-sub {
+        font-size: 0.74rem;
+        color: #8CE0B5;
+        font-weight: 600;
+      }
+      .mob-bar-btn {
+        background: var(--gold);
+        color: var(--charcoal);
+        border: none;
+        border-radius: 8px;
+        padding: 10px 15px;
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .mob-bar-btn.unlocked {
+        background: #25D366;
+        color: #0F2918;
+      }
+      footer {
+        padding-bottom: 84px;
+      }
     }
 
     /* Below-the-Fold Educational Section */
@@ -997,7 +1270,7 @@
   <section class="hero">
     <div class="hero-badge">Interactive Kitchen &amp; Wardrobe Studio</div>
     <h1>Honest Measurements. Direct Factory Quotes.</h1>
-    <p>Select your layout, core board, and hardware, preview indicative finish themes from 500+ real shades, and see a clear turnkey range.</p>
+    <p>Select your layout, core board, and hardware, preview indicative finish themes from 500+ real shades, and unlock your turnkey Sanganer factory estimate.</p>
   </section>
 
   <main class="container">
@@ -1046,11 +1319,30 @@
     <div class="config-grid">
       <!-- LEFT COLUMN: INTERACTIVE INPUTS -->
       <div>
-        <!-- STEP 1: SPACE, SEMI/FULLY MODULAR & DIMENSIONS -->
+        <!-- STEP 1: SPACE, PRESETS, SEMI/FULLY MODULAR & DIMENSIONS -->
         <div class="step-card">
           <div class="step-header">
             <span class="step-num">1</span>
             <h2 class="step-title">Choose Space, Structure &amp; Dimensions</h2>
+          </div>
+
+          <!-- 1-TAP JAIPUR HOME PRESETS -->
+          <div class="home-preset-strip">
+            <span class="home-preset-label">Quick Jaipur Apartment Presets (1-Tap Fill)</span>
+            <div class="home-preset-grid" id="home-preset-grid">
+              <button type="button" class="preset-card-btn" data-hpreset="2bhk" onclick="applyHomePreset('2bhk')">
+                <span class="preset-card-title">Compact 2BHK L-Shape</span>
+                <span class="preset-card-sub">9×7 ft • Semi-Mod • Laminate</span>
+              </button>
+              <button type="button" class="preset-card-btn active" data-hpreset="3bhk" onclick="applyHomePreset('3bhk')">
+                <span class="preset-card-title">Standard 3BHK L-Shape</span>
+                <span class="preset-card-sub">10×8 ft • Full-Mod • Marine Core</span>
+              </button>
+              <button type="button" class="preset-card-btn" data-hpreset="villa" onclick="applyHomePreset('villa')">
+                <span class="preset-card-title">Large 3BHK / Villa U-Shape</span>
+                <span class="preset-card-sub">8×10×8 ft • Full Ht • Acrylic</span>
+              </button>
+            </div>
           </div>
 
           <div class="mode-tabs" role="tablist">
@@ -1063,14 +1355,14 @@
           <div id="kitchen-dim-section">
             <label class="field-label">Kitchen Construction Type</label>
             <div class="build-type-grid">
-              <div class="type-card active" id="ktype-semi" onclick="setKitchenType('semi')">
+              <div class="type-card" id="ktype-semi" onclick="setKitchenType('semi')">
                 <div class="type-card-head">
                   <span>Semi-Modular</span>
                   <span class="type-pill">Base Spec</span>
                 </div>
                 <p>For kitchens with existing granite/marble civil partitions below counter; factory builds shutters, drawers &amp; overhead boxes.</p>
               </div>
-              <div class="type-card" id="ktype-fully" onclick="setKitchenType('fully')">
+              <div class="type-card active" id="ktype-fully" onclick="setKitchenType('fully')">
                 <div class="type-card-head">
                   <span>Fully Modular</span>
                   <span class="type-pill">Full Carcass</span>
@@ -1126,7 +1418,7 @@
               <button type="button" class="pill-btn" id="loft-yes" onclick="setLoft(true)">Full Height (Up to Ceiling)</button>
             </div>
 
-            <!-- Conditional Room Wall / Ceiling Height Input (Appears only when Full Height is selected) -->
+            <!-- Conditional Room Wall / Ceiling Height Input -->
             <div class="ceiling-box hidden" id="ceiling-height-box">
               <div class="slider-label" style="margin-bottom: 8px;">
                 <span>Total Room Wall / Ceiling Height (Floor to Ceiling)</span>
@@ -1199,7 +1491,7 @@
           </div>
         </div>
 
-        <!-- STEP 2: SHUTTER FINISH (CATALOGUE DEPTH WITHOUT EXPOSED RATES) -->
+        <!-- STEP 2: SHUTTER FINISH -->
         <div class="step-card">
           <div class="step-header">
             <span class="step-num">2</span>
@@ -1233,7 +1525,7 @@
           </div>
         </div>
 
-        <!-- STEP 3: CARCASS CORE MATERIAL (NO MARKUP NUMBERS SHOWN) -->
+        <!-- STEP 3: CARCASS CORE MATERIAL -->
         <div class="step-card">
           <div class="step-header">
             <span class="step-num">3</span>
@@ -1241,7 +1533,7 @@
           </div>
 
           <div class="option-stack" id="board-options">
-            <div class="option-card active" data-board="hybrid" onclick="setBoard('hybrid')">
+            <div class="option-card" data-board="hybrid" onclick="setBoard('hybrid')">
               <div>
                 <div class="opt-title">Smart Hybrid Core (Wet-Zone BWP Included)</div>
                 <div class="opt-desc">Action Tesa HDHMR &amp; BWR Ply for dry cabinets, paired with <strong>IS:710 BWP Marine Ply in wet sink areas</strong>.</div>
@@ -1249,7 +1541,7 @@
               <span class="opt-tag">Included</span>
             </div>
 
-            <div class="option-card" data-board="merino" onclick="setBoard('merino')">
+            <div class="option-card active" data-board="merino" onclick="setBoard('merino')">
               <div>
                 <div class="opt-title">Full Merino Marine Board</div>
                 <div class="opt-desc">High-density, moisture-resistant Merino Marine structural board uniformly across all cabinets.</div>
@@ -1267,7 +1559,7 @@
           </div>
         </div>
 
-        <!-- STEP 4: HARDWARE BRAND & FREE INTEGER DRAWERS -->
+        <!-- STEP 4: HARDWARE BRAND & DRAWER COUNT -->
         <div class="step-card">
           <div class="step-header">
             <span class="step-num">4</span>
@@ -1330,23 +1622,11 @@
           </div>
         </div>
 
-        <!-- STEP 5: SEPARATE NAME, PHONE, HOME TYPE & LOCALITY -->
+        <!-- STEP 5: OPTIONAL PROJECT LOCATION & FLOOR PLAN -->
         <div class="step-card">
           <div class="step-header">
             <span class="step-num">5</span>
-            <h2 class="step-title">Your Details &amp; Project Location</h2>
-          </div>
-
-          <div class="form-grid-2">
-            <div>
-              <label class="field-label" for="cust-name">Your Name</label>
-              <input type="text" id="cust-name" placeholder="e.g., Rahul Sharma" oninput="updateAll()" />
-            </div>
-            <div>
-              <label class="field-label" for="cust-phone">Mobile / WhatsApp Number <span style="color:var(--red);">*</span></label>
-              <input type="tel" id="cust-phone" placeholder="e.g., 98290 12345" oninput="clearPhoneError(); updateAll();" />
-              <div id="phone-error" class="field-error-msg hidden">Please enter a valid 10-digit mobile number to send your spec on WhatsApp.</div>
-            </div>
+            <h2 class="step-title">Project Location &amp; Site Details (Optional)</h2>
           </div>
 
           <div class="form-grid-2">
@@ -1404,28 +1684,53 @@
         <!-- Rule-Based Smart Factory Advisor -->
         <div class="advisor-box">
           <div class="advisor-title">Smart Factory Advisor</div>
-          <div id="advisor-text">Semi-Modular uses your existing granite/marble partitions below counter while building wet sink shutters and overhead cabinets with BWP protection.</div>
+          <div id="advisor-text">Fully Modular + Merino Marine Board builds every lower and upper cabinet box in uniform 100% moisture-resistant structural board—our most popular choice for new homes.</div>
         </div>
 
-        <!-- Final Estimate Range Card -->
-        <div class="quote-card">
+        <!-- Final Estimate Range Card (Hard Price Gate + Side-by-Side Showroom Anchor) -->
+        <div class="quote-card" id="quote-card-anchor">
           <div class="quote-top-row">
             <span class="quote-kicker">Estimated Factory-Direct Investment</span>
-            <button type="button" class="pin-btn" onclick="pinCurrentSpec()">Pin Spec A to Compare</button>
+            <button type="button" class="pin-btn hidden" id="pin-spec-btn" onclick="pinCurrentSpec()">Pin Spec A to Compare</button>
           </div>
-          <div class="quote-range" id="quote-range">₹87,000 – ₹96,000</div>
-          <div class="quote-sub" id="quote-area-summary">Approx. 76 sq.ft Semi-Modular Kitchen • 2 ft Backsplash Gap Excluded</div>
 
-          <div class="savings-pill" id="savings-pill">Estimated ₹51,000 (36%) lower than traditional retail showrooms</div>
+          <!-- LOCKED STATE PRICE DISPLAY -->
+          <div class="locked-price-box" id="locked-price-box">
+            <div class="masked-amount">
+              <span>₹ ••,••• – ₹ ••,•••</span>
+              <span class="lock-pill">🔒 Locked</span>
+            </div>
+            <div class="locked-sub-hint">
+              Your custom Sanganer factory estimate &amp; Jaipur showroom price comparison are ready below.
+            </div>
+          </div>
+
+          <!-- UNLOCKED STATE: SIDE-BY-SIDE SHOWROOM VS FACTORY COMPARISON -->
+          <div class="compare-price-grid hidden" id="unlocked-compare-grid">
+            <div class="retail-box">
+              <div class="retail-label">Typical Jaipur Showroom</div>
+              <div class="retail-amt" id="retail-quote-amt">₹1,95,000</div>
+              <div class="retail-note">Incl. retail &amp; designer markup</div>
+            </div>
+            <div class="factory-box">
+              <div class="factory-label">Your Direct Factory Quote</div>
+              <div class="quote-range" id="quote-range">₹1,23,000 – ₹1,36,000</div>
+              <div class="factory-save-tag" id="factory-save-tag">You save ~₹65,500 (36%)</div>
+            </div>
+          </div>
+
+          <div class="quote-sub" id="quote-area-summary">Approx. 76 sq.ft Fully Modular Kitchen • 2 ft Backsplash Gap Excluded</div>
+
+          <div class="savings-pill" id="savings-pill">Estimated 36% lower than traditional Jaipur retail showrooms</div>
 
           <!-- Gamified Progress Meters -->
           <div class="meters-grid">
             <div class="meter-box">
               <div class="meter-head">
                 <span>Moisture &amp; Core Shield</span>
-                <span id="shield-score">90%</span>
+                <span id="shield-score">100%</span>
               </div>
-              <div class="meter-track"><div class="meter-fill green" id="shield-bar" style="width: 90%;"></div></div>
+              <div class="meter-track"><div class="meter-fill green" id="shield-bar" style="width: 100%;"></div></div>
             </div>
             <div class="meter-box">
               <div class="meter-head">
@@ -1447,9 +1752,26 @@
 
           <div class="spec-breakdown" id="spec-breakdown"></div>
 
-          <div class="cta-stack">
+          <!-- HARD PRICE GATE FORM (VISIBLE UNTIL UNLOCKED) -->
+          <div class="unlock-gate-box" id="unlock-gate-box">
+            <div class="unlock-gate-title">Unlock Exact Factory Quote &amp; Showroom Savings</div>
+            <div class="unlock-gate-sub">Enter your WhatsApp number to reveal your rupee range instantly on screen.</div>
+            <div class="unlock-inputs">
+              <input type="text" id="cust-name" placeholder="Your Name (e.g., Rahul)" oninput="updateAll()" />
+              <input type="tel" id="cust-phone" placeholder="10-Digit Mobile *" oninput="clearPhoneError(); updateAll();" />
+            </div>
+            <div id="phone-error" class="field-error-msg hidden" style="margin-bottom: 9px;">Please enter your real 10-digit WhatsApp mobile number to unlock your quote.</div>
+            <button type="button" class="unlock-btn" onclick="unlockFactoryQuote()">
+              <span>Unlock Instant Factory Quote →</span>
+            </button>
+            <div class="unlock-trust-note">Instant on-screen reveal • Zero spam • Eligible for Free Sanganer Factory Visit</div>
+          </div>
+
+          <!-- POST-UNLOCK ACTIONS (HIDDEN UNTIL UNLOCKED) -->
+          <div class="cta-stack hidden" id="post-unlock-actions">
+            <div class="unlocked-badge" id="unlocked-badge-text">✓ Quote Unlocked — Adjust any size or finish above to see live rupee updates</div>
             <button type="button" id="wa-share-btn" class="wa-btn" onclick="submitToWhatsApp()">
-              <span>Send Spec Sheet on WhatsApp →</span>
+              <span>Send Spec on WhatsApp →</span>
             </button>
             <button type="button" id="copy-family-btn" class="copy-btn" onclick="copyEstimateForFamily()">
               Copy Estimate Summary to Share with Family
@@ -1470,7 +1792,7 @@
     <section class="edu-section">
       <div class="edu-header">
         <h2>Inspect Every Layer Before You Decide</h2>
-        <p style="color: var(--text-muted); font-size: 0.94rem;">Visit our manufacturing workshop to examine physical cut-sections of our boards, edge-banding, and hardware side by side.</p>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">Visit our Sanganer manufacturing workshop to examine physical cut-sections of our boards, edge-banding, and hardware side by side.</p>
       </div>
 
       <div class="edu-grid">
@@ -1504,13 +1826,40 @@
     </section>
   </main>
 
+  <!-- STICKY MOBILE BOTTOM SUMMARY BAR (< 960px) -->
+  <div class="mobile-sticky-bar" id="mobile-sticky-bar">
+    <div class="mob-bar-info">
+      <span class="mob-bar-main" id="mob-bar-main">~76 sq.ft Kitchen</span>
+      <span class="mob-bar-sub" id="mob-bar-sub">Save ~36% vs Showroom</span>
+    </div>
+    <button type="button" class="mob-bar-btn" id="mob-bar-btn" onclick="handleMobileBarAction()">Unlock Quote →</button>
+  </div>
+
   <footer>
     <strong>The Modular Makers</strong> • Chairman Road, near Tejaji Ka Bada, Maal Ki Dhani, Gulabpura, Sanganer, Jaipur 302029<br />
     Direct / WhatsApp: <a href="https://wa.me/918302366262">+91 83023 66262</a> • <a href="index.html">Back to Main Website</a>
   </footer>
 
   <script>
-    // Silent Backend Pricing Configuration (Zero per-unit hardware numbers or markup add-ons exposed in UI)
+    // =========================================================================
+    // SILENT GOOGLE SHEET LEAD BACKUP CONFIGURATION
+    // Paste either your Google Apps Script Web App URL OR Google Form endpoint
+    // below so every unlocked quote is logged automatically to your Sheet.
+    // =========================================================================
+    const LEAD_BACKUP_CONFIG = {
+      appsScriptUrl: '', // e.g., 'https://script.google.com/macros/s/AKfycb.../exec'
+      googleFormUrl: '', // e.g., 'https://docs.google.com/forms/d/e/1FAIpQL.../formResponse'
+      formFields: {
+        name: '',       // e.g., 'entry.123456789'
+        phone: '',      // e.g., 'entry.987654321'
+        homeType: '',   // e.g., 'entry.111222333'
+        locality: '',   // e.g., 'entry.444555666'
+        scope: '',      // e.g., 'entry.777888999'
+        quoteRange: ''  // e.g., 'entry.555666777'
+      }
+    };
+
+    // Silent Backend Pricing Configuration
     const BASE_RATES = { laminate: 1200, acrylic: 1650, pu: 2400 };
     const TYPE_UPLIFT = { semi: 0, fully: 400 };
     const W_STYLE_UPLIFT = { hinged: 0, sliding: 100 };
@@ -1556,15 +1905,15 @@
     };
 
     let state = {
-      mode: 'kitchen',      // 'kitchen' | 'wardrobe' | 'both'
-      kType: 'semi',        // 'semi' | 'fully'
+      mode: 'kitchen',
+      kType: 'fully',
       kLayout: 'lshape',
-      hasLoft: false,       // false = Standard 2 ft overhead (4.75 ft silent); true = Full Height (ceilingHeight - 2.0 ft)
-      ceilingHeight: 10,    // used when hasLoft === true
+      hasLoft: false,
+      ceilingHeight: 10,
       wStyle: 'hinged',
       wQty: 1,
       finish: 'laminate',
-      board: 'hybrid',
+      board: 'merino',
       hw: 'ozone',
       kDrawers: 5,
       wDrawers: 2,
@@ -1572,18 +1921,67 @@
       swatchUpper: '#5E716A',
       swatchLower: '#D6B88D',
       swatchName: 'Sage & Warm Oak',
-      pinnedSpec: null
+      pinnedSpec: null,
+      isUnlocked: false
     };
 
     let prevWardrobeInc = 2;
     let quizAnswers = { 1: null, 2: null, 3: null };
-    let latestSnapshot = { title: '', range: '', summaryText: '', waMessage: '' };
+    let latestSnapshot = {
+      title: '',
+      range: '',
+      areaShort: '',
+      savingsPct: 36,
+      summaryText: '',
+      waMessage: ''
+    };
 
     function formatINR(num) {
       return '₹' + Math.round(num).toLocaleString('en-IN');
     }
 
-    // 3x7 ft base includes 2 drawers; every +1.5 ft width adds +1 included drawer automatically
+    function highlightHomePreset(presetKey) {
+      document.querySelectorAll('#home-preset-grid .preset-card-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.hpreset === presetKey);
+      });
+    }
+
+    function applyHomePreset(presetKey) {
+      highlightHomePreset(presetKey);
+      setMode('kitchen');
+      if (presetKey === '2bhk') {
+        setKitchenType('semi');
+        setKitchenLayout('lshape');
+        setKitchenWallValues(9, 7, 8);
+        setLoft(false);
+        setFinish('laminate');
+        setBoard('hybrid');
+        setHardware('ozone');
+        document.getElementById('home-type').value = '2BHK Apartment';
+      } else if (presetKey === '3bhk') {
+        setKitchenType('fully');
+        setKitchenLayout('lshape');
+        setKitchenWallValues(10, 8, 8);
+        setLoft(false);
+        setFinish('laminate');
+        setBoard('merino');
+        setHardware('ozone');
+        document.getElementById('home-type').value = '3BHK Apartment';
+      } else if (presetKey === 'villa') {
+        setKitchenType('fully');
+        setKitchenLayout('ushape');
+        setKitchenWallValues(8, 10, 8);
+        setLoft(true);
+        setCeilingPreset(10);
+        setFinish('acrylic');
+        setBoard('bwp');
+        setHardware('hafele');
+        document.getElementById('home-type').value = '4BHK / Independent Villa';
+      }
+      highlightHomePreset(presetKey);
+      updateAll();
+    }
+
     function getWardrobeIncludedDrawers(width) {
       if (width >= 3.0) {
         return 2 + Math.floor((width - 3.0 + 1e-6) / 1.5);
@@ -1622,6 +2020,7 @@
       btnEl.classList.add('selected');
 
       if (quizAnswers[1] && quizAnswers[2] && quizAnswers[3]) {
+        highlightHomePreset(null);
         setMode('kitchen');
         setKitchenType(quizAnswers[1]);
         setBoard(quizAnswers[2] === 'marine' ? 'merino' : 'hybrid');
@@ -1646,6 +2045,7 @@
 
     function setMode(mode) {
       state.mode = mode;
+      highlightHomePreset(null);
       document.querySelectorAll('.mode-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mode === mode);
       });
@@ -1688,6 +2088,7 @@
 
     function setKitchenType(ktype) {
       state.kType = ktype;
+      highlightHomePreset(null);
       document.getElementById('ktype-semi').classList.toggle('active', ktype === 'semi');
       document.getElementById('ktype-fully').classList.toggle('active', ktype === 'fully');
       updateAll();
@@ -1704,6 +2105,7 @@
 
     function setKitchenLayout(layout) {
       state.kLayout = layout;
+      highlightHomePreset(null);
       document.querySelectorAll('#k-layout-pills .pill-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.layout === layout);
       });
@@ -1731,12 +2133,14 @@
     }
 
     function onKitchenSliderInput(wall, val) {
+      highlightHomePreset(null);
       const numVal = parseFloat(val) || 1;
       document.getElementById(`k-wall${wall}-num`).value = numVal;
       updateAll();
     }
 
     function onKitchenNumInput(wall, rawVal) {
+      highlightHomePreset(null);
       const parsed = parseFloat(rawVal);
       if (!isNaN(parsed) && parsed >= 1) {
         document.getElementById(`k-wall${wall}`).value = Math.min(20, parsed);
@@ -1756,6 +2160,7 @@
 
     function setLoft(hasLoft) {
       state.hasLoft = hasLoft;
+      highlightHomePreset(null);
       document.getElementById('loft-no').classList.toggle('active', !hasLoft);
       document.getElementById('loft-yes').classList.toggle('active', hasLoft);
       document.getElementById('ceiling-height-box').classList.toggle('hidden', !hasLoft);
@@ -1888,6 +2293,7 @@
 
     function setFinish(fin) {
       state.finish = fin;
+      highlightHomePreset(null);
       document.querySelectorAll('#finish-options .option-card').forEach(c => {
         c.classList.toggle('active', c.dataset.finish === fin);
       });
@@ -1896,6 +2302,7 @@
 
     function setBoard(brd) {
       state.board = brd;
+      highlightHomePreset(null);
       document.querySelectorAll('#board-options .option-card').forEach(c => {
         c.classList.toggle('active', c.dataset.board === brd);
       });
@@ -1904,13 +2311,13 @@
 
     function setHardware(hw) {
       state.hw = hw;
+      highlightHomePreset(null);
       document.querySelectorAll('#hw-options .option-card').forEach(c => {
         c.classList.toggle('active', c.dataset.hw === hw);
       });
       updateAll();
     }
 
-    // Free Integer + Stepper Controls for Drawers (No Upper Limit)
     function changeKitchenDrawers(delta) {
       state.kDrawers = Math.max(5, state.kDrawers + delta);
       document.getElementById('k-drawer-input').value = state.kDrawers;
@@ -1993,8 +2400,6 @@
         effRun = rawSum > 6 ? (rawSum - 4) : Math.max(2, rawSum - 2);
       }
 
-      // Standard 2 ft Overhead = 4.75 ft active furniture height (2.75 base + 2.0 overhead; 2.0 ft gap excluded)
-      // Full Height (Up to Ceiling) = Total Room Ceiling Height - 2.0 ft empty backsplash gap
       const verticalFactor = state.hasLoft ? Math.max(5.5, state.ceilingHeight - 2.0) : 4.75;
       const sqft = Math.max(5, Math.round(effRun * verticalFactor));
 
@@ -2086,9 +2491,8 @@
            <line x1="${x + actualW * 0.66}" y1="${baseTopY - loftH - 2}" x2="${x + actualW * 0.66}" y2="${baseTopY - 2}" stroke="#1C1C1A" stroke-width="0.9"/>`
         : '';
 
-      // Distribute drawers across base boxes with a strict maximum of 3 drawers per box
       const neededDrawerBoxes = Math.ceil(state.kDrawers / 3);
-      const totalCols = Math.max(3, Math.min(6, neededDrawerBoxes + 1)); // +1 keeps at least one shutter/sink cabinet
+      const totalCols = Math.max(3, Math.min(6, neededDrawerBoxes + 1));
       const colW = actualW / totalCols;
 
       let colDividers = '';
@@ -2162,7 +2566,6 @@
         doorLines += `<line x1="${px}" y1="${y}" x2="${px}" y2="${splitY}" stroke="#1C1C1A" stroke-width="1.1"/>`;
       }
 
-      // Side-by-side drawers directly below the complete hanger section (max 3 rows per column)
       const dCount = w.activeDrawers;
       const cols = Math.min(4, Math.max(1, dCount));
       const rows = Math.min(3, Math.ceil(dCount / cols));
@@ -2243,7 +2646,6 @@
       const k = computeKitchenMetrics();
       const w = computeWardrobeMetrics();
 
-      // TAB 1: FRONT ELEVATION
       if (state.visTab === 'elevation') {
         if (state.mode === 'kitchen') {
           const kGroup = buildKitchenElevationGroup(k, 18, 285, false);
@@ -2290,7 +2692,6 @@
         return;
       }
 
-      // TAB 2: TOP LAYOUT PLAN
       if (state.mode === 'wardrobe') {
         const wPlanW = Math.min(280, Math.max(120, w.width * 22));
         const px = Math.round((440 - wPlanW) / 2);
@@ -2314,7 +2715,6 @@
         return;
       }
 
-      // Kitchen / Both Top-Down Blueprint SVG (Corner Sink + Non-Overlapping Hob Zone)
       let layoutSVG = '';
       if (state.kLayout === 'straight') {
         const lenA = Math.min(320, Math.max(175, k.wA * 18));
@@ -2390,6 +2790,7 @@
     }
 
     function pinCurrentSpec() {
+      if (!state.isUnlocked) return;
       state.pinnedSpec = { title: latestSnapshot.title, range: latestSnapshot.range };
       const box = document.getElementById('pinned-box');
       box.classList.remove('hidden');
@@ -2410,7 +2811,107 @@
       let digits = (raw || '').replace(/\D/g, '');
       if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
       if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
-      return /^[6-9]\d{9}$/.test(digits) ? digits : '';
+      if (!/^[6-9]\d{9}$/.test(digits)) return '';
+
+      // Block obvious dummy / repeated / sequential numbers
+      if (/^(\d)\1{9}$/.test(digits)) return ''; // e.g., 9999999999, 8888888888
+      if (/(\d)\1{5,}/.test(digits)) return '';  // 6+ identical digits in a row (e.g., 9800000000)
+      const blockedDummies = new Set([
+        '9876543210', '9123456789', '9012345678', '8901234567',
+        '7890123456', '6789012345', '9876501234', '9988776655',
+        '9898989898', '9090909090', '8080808080', '7070707070'
+      ]);
+      if (blockedDummies.has(digits)) return '';
+
+      return digits;
+    }
+
+    function logLeadSilentlyToSheet(leadPayload) {
+      try {
+        if (LEAD_BACKUP_CONFIG.appsScriptUrl) {
+          fetch(LEAD_BACKUP_CONFIG.appsScriptUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(leadPayload)
+          }).catch(() => {});
+        }
+
+        if (LEAD_BACKUP_CONFIG.googleFormUrl) {
+          const params = new URLSearchParams();
+          const f = LEAD_BACKUP_CONFIG.formFields;
+          if (f.name) params.append(f.name, leadPayload.name);
+          if (f.phone) params.append(f.phone, leadPayload.phone);
+          if (f.homeType) params.append(f.homeType, leadPayload.homeType);
+          if (f.locality) params.append(f.locality, leadPayload.locality);
+          if (f.scope) params.append(f.scope, leadPayload.scope);
+          if (f.quoteRange) params.append(f.quoteRange, leadPayload.quoteRange);
+
+          fetch(LEAD_BACKUP_CONFIG.googleFormUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            body: params
+          }).catch(() => {});
+        }
+      } catch (e) {
+        // Never block UI unlock if network backup fails
+      }
+    }
+
+    function unlockFactoryQuote() {
+      const phoneInput = document.getElementById('cust-phone');
+      const validPhone = getCleanIndianPhone(phoneInput.value);
+
+      if (!validPhone) {
+        phoneInput.classList.add('input-error');
+        document.getElementById('phone-error').classList.remove('hidden');
+        phoneInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        phoneInput.focus();
+        return;
+      }
+
+      state.isUnlocked = true;
+      updateAll();
+
+      const custName = document.getElementById('cust-name').value.trim() || 'Website Visitor';
+      const homeType = document.getElementById('home-type').value;
+      const locality = document.getElementById('locality').value.trim() || 'Jaipur';
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'estimator_quote_unlocked',
+        estimator_mode: state.mode,
+        estimator_finish: state.finish,
+        estimator_board: state.board,
+        estimator_hardware: state.hw,
+        estimator_range: latestSnapshot.range
+      });
+
+      logLeadSilentlyToSheet({
+        timestamp: new Date().toISOString(),
+        source: 'Website Estimate Configurator',
+        name: custName,
+        phone: '+91 ' + validPhone,
+        homeType: homeType,
+        locality: locality,
+        scope: latestSnapshot.title,
+        quoteRange: latestSnapshot.range
+      });
+
+      document.getElementById('quote-card-anchor').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function handleMobileBarAction() {
+      if (!state.isUnlocked) {
+        const card = document.getElementById('quote-card-anchor');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          const phoneInp = document.getElementById('cust-phone');
+          if (phoneInp) phoneInp.focus();
+        }, 350);
+      } else {
+        submitToWhatsApp();
+      }
     }
 
     function submitToWhatsApp() {
@@ -2457,6 +2958,7 @@
 
       let totalExact = 0;
       let areaSummary = '';
+      let areaShort = '';
       let breakdownHTML = '';
       let waLines = [];
       let shortTitle = '';
@@ -2477,6 +2979,7 @@
       if (state.mode === 'kitchen') {
         totalExact = k.total;
         shortTitle = `${kTypeLabel} Kitchen (${k.sqft} sq.ft, ${FINISH_LABELS[state.finish]})`;
+        areaShort = `~${k.sqft} sq.ft Kitchen`;
         areaSummary = `Approx. ${k.sqft} sq.ft ${kTypeLabel} Kitchen • 2 ft Backsplash Gap Excluded`;
         breakdownHTML = `
           <div class="spec-line"><span>Structure &amp; Layout</span><span>${kTypeLabel} • ${state.kLayout.toUpperCase()} (~${k.sqft} sq.ft)</span></div>
@@ -2490,6 +2993,7 @@
       } else if (state.mode === 'wardrobe') {
         totalExact = w.total;
         shortTitle = `${w.qty} Wardrobe${w.qty > 1 ? 's' : ''} (${w.totalSqft} sq.ft, ${FINISH_LABELS[state.finish]})`;
+        areaShort = `${w.totalSqft} sq.ft Wardrobe`;
         areaSummary = `${w.qty} Wardrobe${w.qty > 1 ? 's' : ''} (${w.width}×${w.height} ft = ${w.totalSqft} sq.ft total) • Incl. GST`;
         breakdownHTML = `
           <div class="spec-line"><span>Wardrobe Size</span><span>${w.qty} Unit${w.qty > 1 ? 's' : ''} × ${w.width}×${w.height} ft (${w.totalSqft} sq.ft, ${state.wStyle})</span></div>
@@ -2501,7 +3005,9 @@
         waLines.push(`*Inclusions:* ${w.activeDrawers} Soft-Close Drawer${w.activeDrawers === 1 ? '' : 's'} + 1 Hanging Rod per wardrobe`);
       } else {
         totalExact = k.total + w.total;
-        shortTitle = `${kTypeLabel} Kitchen + ${w.qty} Wardrobe${w.qty > 1 ? 's' : ''} (${Math.round((k.sqft + w.totalSqft) * 10) / 10} sq.ft)`;
+        const combSqft = Math.round((k.sqft + w.totalSqft) * 10) / 10;
+        shortTitle = `${kTypeLabel} Kitchen + ${w.qty} Wardrobe${w.qty > 1 ? 's' : ''} (${combSqft} sq.ft)`;
+        areaShort = `~${combSqft} sq.ft Package`;
         areaSummary = `${kTypeLabel} Kitchen (~${k.sqft} sq.ft) + ${w.qty} Wardrobe${w.qty > 1 ? 's' : ''} (${w.totalSqft} sq.ft) Package`;
         breakdownHTML = `
           <div class="spec-line"><span>Kitchen (${kTypeLabel})</span><span>${state.kLayout.toUpperCase()} (~${k.sqft} sq.ft) • ${state.kDrawers} Tandems + BPO + Cutlery</span></div>
@@ -2522,7 +3028,6 @@
       const savingsAmt = retailBenchmark - totalExact;
       const savingsPct = Math.round((savingsAmt / retailBenchmark) * 100);
 
-      // Moisture & Core Shield: 100% for Merino Marine & Full BWP, 90% for Smart Hybrid
       const shieldPct = (state.board === 'bwp' || state.board === 'merino') ? 100 : 90;
       document.getElementById('shield-score').textContent = shieldPct + '%';
       document.getElementById('shield-bar').style.width = shieldPct + '%';
@@ -2530,10 +3035,49 @@
       document.getElementById('markup-score').textContent = savingsPct + '%';
       document.getElementById('markup-bar').style.width = Math.min(95, savingsPct * 2) + '%';
 
+      document.getElementById('retail-quote-amt').textContent = formatINR(retailBenchmark);
       document.getElementById('quote-range').textContent = rangeText;
+      document.getElementById('factory-save-tag').textContent = `You save ~${formatINR(savingsAmt)} (${savingsPct}%)`;
       document.getElementById('quote-area-summary').textContent = areaSummary;
-      document.getElementById('savings-pill').textContent = `Estimated ${formatINR(savingsAmt)} (${savingsPct}%) lower than traditional retail showrooms`;
       document.getElementById('spec-breakdown').innerHTML = breakdownHTML;
+
+      const lockedBox = document.getElementById('locked-price-box');
+      const unlockedCompare = document.getElementById('unlocked-compare-grid');
+      const savingsPill = document.getElementById('savings-pill');
+      const unlockGateBox = document.getElementById('unlock-gate-box');
+      const postUnlockActions = document.getElementById('post-unlock-actions');
+      const pinBtn = document.getElementById('pin-spec-btn');
+
+      const mobMain = document.getElementById('mob-bar-main');
+      const mobSub = document.getElementById('mob-bar-sub');
+      const mobBtn = document.getElementById('mob-bar-btn');
+
+      if (state.isUnlocked) {
+        lockedBox.classList.add('hidden');
+        unlockedCompare.classList.remove('hidden');
+        savingsPill.classList.add('hidden');
+        unlockGateBox.classList.add('hidden');
+        postUnlockActions.classList.remove('hidden');
+        pinBtn.classList.remove('hidden');
+
+        mobMain.textContent = rangeText;
+        mobSub.textContent = `Save ~${formatINR(savingsAmt)} (${savingsPct}%) vs Showroom`;
+        mobBtn.textContent = 'WhatsApp Spec →';
+        mobBtn.classList.add('unlocked');
+      } else {
+        lockedBox.classList.remove('hidden');
+        unlockedCompare.classList.add('hidden');
+        savingsPill.classList.remove('hidden');
+        savingsPill.textContent = `Estimated ${savingsPct}% lower than traditional Jaipur retail showrooms`;
+        unlockGateBox.classList.remove('hidden');
+        postUnlockActions.classList.add('hidden');
+        pinBtn.classList.add('hidden');
+
+        mobMain.textContent = areaShort;
+        mobSub.textContent = `Save ~${savingsPct}% vs Showroom`;
+        mobBtn.textContent = 'Unlock Quote →';
+        mobBtn.classList.remove('unlocked');
+      }
 
       waLines.push(`*Shutter Finish:* ${FINISH_LABELS[state.finish]} (Indicative Theme: ${state.swatchName})`);
       waLines.push(`*Carcass Core:* ${BOARD_LABELS[state.board]}`);
@@ -2546,14 +3090,16 @@
       latestSnapshot = {
         title: shortTitle,
         range: rangeText,
-        waMessage: `Namaste The Modular Makers! I configured an estimate on your website:\n\n${waLines.join('\n')}\n\nPlease share the next steps for a workshop visit or free laser site measurement.`,
+        areaShort: areaShort,
+        savingsPct: savingsPct,
+        waMessage: `Namaste The Modular Makers! I unlocked my estimate on your website:\n\n${waLines.join('\n')}\n\nPlease share the next steps for a Sanganer workshop visit or free laser site measurement.`,
         summaryText: `The Modular Makers — Factory-Direct Estimate\n• Selection: ${shortTitle}\n• Finish & Core: ${FINISH_LABELS[state.finish]} | ${BOARD_LABELS[state.board]}\n• Hardware: ${HW_CONFIG[state.hw].shortName}\n• Estimated Investment: ${rangeText} (Incl. GST & Installation)\n• Workshop: Sanganer, Jaipur | Direct / WhatsApp: +91 83023 66262\n• Configure online: https://www.themodularmakers.com/estimate.html`
       };
     }
 
-    // Initialize on load
+    // Initialize on load with Standard 3BHK L-Shape preset
     syncWardrobeDrawersForWidth(3);
-    setKitchenLayout('lshape');
+    applyHomePreset('3bhk');
   </script>
 </body>
 </html>
