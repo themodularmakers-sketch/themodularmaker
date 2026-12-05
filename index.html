@@ -40,6 +40,18 @@
   "email": "themodularmakers@gmail.com",
   "priceRange": "₹₹",
   "hasMap": "https://maps.app.goo.gl/7k9zZsEEsgVXMHmWA",
+  "founder": [
+    {
+      "@type": "Person",
+      "name": "Arnav Singhal",
+      "jobTitle": "Founder & Lead Interior Designer"
+    },
+    {
+      "@type": "Person",
+      "name": "Ashish Yadav",
+      "jobTitle": "Co-Founder & Operations Head"
+    }
+  ],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Chairman Road, near tejaji ka bada, Maal Ki Dhani, Gulabpura, Sanganer",
@@ -161,6 +173,14 @@
         "@type": "Answer",
         "text": "Every project is backed by our 3-Tier Warranty: (1) a 1-Year Free On-Site Service and Alignment Warranty directly from The Modular Makers, (2) a 10-Year Structural Warranty against manufacturing defects on calibrated BWP marine ply and HDHMR carcasses, and (3) up to a 15-Year or Lifetime OEM manufacturer warranty on branded hardware from Hettich, Blum, and Hafele."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need to hire a separate interior designer, or do you handle layout and design?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No separate designer is needed. Our manufacturing unit is founded and led by a qualified interior designer who personally guides space planning, ergonomics, 2D functional layouts, and 3D renders—giving you studio-level aesthetics directly at factory prices."
+      }
     }
   ]
 }
@@ -252,8 +272,8 @@
 
   /* ── HERO ── */
   #hero {
-    min-height: 100vh;
-    padding: 68px 5% 0;
+    min-height: auto;
+    padding: 108px 5% 4.5rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -1304,21 +1324,21 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-text">
-    <p class="hero-eyebrow">Jaipur's Factory-Direct Modular Manufacturer</p>
+    <p class="hero-eyebrow">Designer-Led • Jaipur's Factory-Direct Manufacturer</p>
     <h1 class="hero-title">Spaces Crafted<br>with <em>Precision</em><br>&amp; Purpose</h1>
-    <p class="hero-desc">Buy directly from our manufacturing unit—no retail showroom markups, no carpenter guesswork. Built on calibrated IS:710 BWP marine ply &amp; HDHMR from ₹1,200/sq.ft.</p>
+    <p class="hero-desc">Led by our in-house interior designer and built in our own Sanganer factory—no showroom markups, no carpenter guesswork. Calibrated IS:710 BWP marine ply &amp; HDHMR from ₹1,200/sq.ft.</p>
     <div class="hero-trust-strip">
+      <span>Led by Qualified Interior Designer</span>
+      <span>10-Year Written Structural Warranty</span>
       <span>30%–40% Lower Than Retail Showrooms</span>
-      <span>2 ft Backsplash Gap Excluded</span>
-      <span>Free Laser Site Visit &amp; 2D Layout</span>
     </div>
     <div class="hero-actions">
       <a href="estimate.html" class="btn-primary">
         Calculate Factory Quote →
       </a>
-      <a href="https://wa.me/918302366262?text=Hi%20The%20Modular%20Makers%2C%20I%20would%20like%20to%20book%20a%20free%20factory%20visit." class="btn-outline" target="_blank" rel="noopener">
+      <a href="https://wa.me/918302366262?text=Hi%20The%20Modular%20Makers%2C%20I%20would%20like%20to%20meet%20the%20Makers%20and%20book%20a%20free%20factory%20visit." class="btn-outline" target="_blank" rel="noopener">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.852L0 24l6.347-1.504A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.015-1.376l-.36-.213-3.728.883.935-3.618-.234-.371A9.818 9.818 0 1112 21.818z"/></svg>
-        Book Free Factory Visit
+        Meet the Makers at Our Factory
       </a>
     </div>
   </div>
@@ -1332,11 +1352,11 @@
         <div class="stat-label">Years</div>
       </div>
       <div class="stat">
-        <div class="stat-num">100<span>+</span></div>
+        <div class="stat-num">250<span>+</span></div>
         <div class="stat-label">Projects</div>
       </div>
       <div class="stat">
-        <div class="stat-num">30<span>%</span></div>
+        <div class="stat-num">30–40<span>%</span></div>
         <div class="stat-label">Showroom Savings</div>
       </div>
     </div>
@@ -1406,8 +1426,8 @@
   <div class="why-grid reveal">
     <div class="why-item">
       <div class="why-num">01</div>
-      <h3 class="why-title">2D Layout Upfront + 3D Post-Booking</h3>
-      <p class="why-desc">Start with a free laser site measurement, 2D functional layout, and exact factory BOQ. Once booked, receive complimentary full 3D renders and shade sign-off before production starts.</p>
+      <h3 class="why-title">Designer-Led 2D &amp; 3D Planning</h3>
+      <p class="why-desc">Led by our qualified interior designer—start with a free laser site visit, ergonomic 2D layout, and exact BOQ upfront, followed by complimentary 3D renders upon booking.</p>
     </div>
     <div class="why-item">
       <div class="why-num">02</div>
@@ -1515,13 +1535,13 @@
     <!-- Manufacturing Unit Visit Banner -->
     <div class="factory-visit-banner reveal">
       <div>
-        <div class="factory-visit-kicker">See Before You Decide</div>
-        <h3 class="factory-visit-title">Visit Our Manufacturing Unit Before You Decide</h3>
-        <p class="factory-visit-desc">Touch our calibrated BWP marine ply, check our automatic edge-banding finish, and test soft-close hardware live at our Jaipur workshop. Can’t visit this week? Send a rough floor plan or wall video on WhatsApp for a free 2D functional layout and quote.</p>
+        <div class="factory-visit-kicker">Meet the Makers • See Before You Decide</div>
+        <h3 class="factory-visit-title">Meet the Makers at Our Sanganer Factory</h3>
+        <p class="factory-visit-desc">Sit directly with our lead interior designer and production team—touch calibrated BWP marine ply, inspect 200°C hot-melt edge-banding, and test soft-close hardware live at our Jaipur workshop. Can’t visit this week? Send a floor plan on WhatsApp for a free 2D layout and quote.</p>
       </div>
       <div class="factory-visit-actions">
-        <a href="https://wa.me/918302366262?text=Hi%20The%20Modular%20Makers%2C%20I%20would%20like%20to%20book%20a%20free%20factory%20visit." target="_blank" rel="noopener" class="btn-gold-solid">
-          Book Free Factory Visit →
+        <a href="https://wa.me/918302366262?text=Hi%20The%20Modular%20Makers%2C%20I%20would%20like%20to%20meet%20the%20Makers%20at%20your%20Sanganer%20factory." target="_blank" rel="noopener" class="btn-gold-solid">
+          Meet the Makers (Book Visit) →
         </a>
         <a href="estimate.html" class="btn-light-outline">
           Calculate Factory Quote Online
@@ -1567,7 +1587,7 @@
 <section id="gallery">
   <div class="reveal">
     <p class="section-tag">Our Work</p>
-    <h2 class="section-title">100+ Homes,<br><em>Every One Unique</em></h2>
+    <h2 class="section-title">250+ Homes,<br><em>Every One Unique</em></h2>
     <p class="section-sub">A glimpse of the spaces we've transformed across Jaipur and Rajasthan.</p>
   </div>
   <div class="gallery-grid reveal">
@@ -1633,7 +1653,7 @@
       <div class="quote-mark">"</div>
       <p class="testimonial-text">Main Jaipur se bahar rehta hoon aur mujhe Vaishali mein apne parents ke flat ka modular kitchen banwana tha, toh sabse bada darr quality aur delay ka tha. Ashish ne pura kaam itne smoothly handle kiya ki mujhe baar-baar follow-up nahi karna pada. Workshop mein jab boards cut ho rahe the, unhone video call aur photos bhej kar raw BWP marine ply aur branded channels dikhaye taaki humein tasalli rahe. Direct manufacturing unit hone ki wajah se rate bhi kaafi genuine laga aur meri Jaipur visit se pehle hi unhone clean installation karke handover de diya.</p>
       <div class="testimonial-author">
-        <div class="author-avatar">PS</div>
+        <div class="author-avatar">RR</div>
         <div>
           <div class="author-name">Ravi Raj</div>
           <div class="author-location">Vaishali Nagar, Jaipur</div>
@@ -1842,11 +1862,22 @@
           Every project is backed by our <strong>3-Tier Warranty</strong>: a <strong>1-Year Free On-Site Service &amp; Alignment Warranty</strong> directly from The Modular Makers, a <strong>10-Year Structural Warranty</strong> against manufacturing defects on calibrated BWP marine ply and HDHMR carcasses, and up to a <strong>15-Year or Lifetime OEM manufacturer warranty</strong> on branded hardware from Hettich, Blum, and Hafele.
         </div>
       </details>
+
+      <!-- FAQ 7 -->
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>Do I need to hire a separate interior designer, or do you handle layout and design?</span>
+          <span class="faq-icon">+</span>
+        </summary>
+        <div class="faq-answer">
+          No separate interior designer is needed. Our manufacturing unit is co-founded and led by a <strong>qualified interior designer</strong> who personally guides space planning, kitchen ergonomics, 2D functional layouts, and 3D renders—giving you studio-grade aesthetics directly at factory prices.
+        </div>
+      </details>
     </div>
 
     <div class="faq-cta reveal">
       Have a specific question about your floor plan? 
-      <a href="https://wa.me/918302366262?text=Hi%2C%20I%20have%20a%20question%20about%20my%20modular%20furniture%20project." target="_blank" rel="noopener">Chat with our team on WhatsApp →</a>
+      <a href="https://wa.me/918302366262?text=Hi%2C%20I%20have%20a%20question%20about%20my%20modular%20furniture%20project." target="_blank" rel="noopener">Chat with the Makers on WhatsApp →</a>
     </div>
 
   </div>
@@ -1955,7 +1986,7 @@
 <footer>
   <div class="footer-brand">
     <a href="#hero" class="nav-logo"><img src="favicon.png" alt="The Modular Makers Logo"><span>The Modular <span style="color:var(--gold)">Makers</span></span></a>
-    <p class="footer-desc">Factory-direct modular furniture for homes and offices across Jaipur and Rajasthan. 5+ years of craftsmanship, 100+ happy projects.</p>
+    <p class="footer-desc">Designer-led, factory-direct modular furniture for homes and offices across Jaipur and Rajasthan. 5+ years of craftsmanship, 250+ happy projects.</p>
   </div>
   <div class="footer-col">
     <h4>Services</h4>
@@ -1997,7 +2028,7 @@
 <!-- STICKY MOBILE ACTION BAR (< 768px) -->
 <div class="mobile-action-bar">
   <a href="estimate.html" class="mob-act-quote">Calculate Factory Quote →</a>
-  <a href="https://wa.me/918302366262?text=Hi%20The%20Modular%20Makers%2C%20I%20would%20like%20to%20book%20a%20free%20factory%20visit." target="_blank" rel="noopener" class="mob-act-wa">WhatsApp Us</a>
+  <a href="https://wa.me/918302366262?text=Hi%20The%20Modular%20Makers%2C%20I%20would%20like%20to%20meet%20the%20Makers%20and%20book%20a%20factory%20visit." target="_blank" rel="noopener" class="mob-act-wa">Meet the Makers</a>
 </div>
 
 <!-- WHATSAPP FLOAT -->
