@@ -830,40 +830,41 @@
     }
     .pin-btn:hover { background: rgba(200, 151, 58, 0.25); }
 
-    /* Locked Price State */
-    .locked-price-box {
+    /* Stage 1 Instant Ballpark State */
+    .ballpark-box {
       background: rgba(255,255,255,0.06);
-      border: 1px dashed rgba(200, 151, 58, 0.55);
+      border: 1px solid rgba(200, 151, 58, 0.55);
       border-radius: 10px;
       padding: 14px;
       margin: 10px 0 8px;
     }
-    .masked-amount {
+    .ballpark-amount {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(1.6rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.55rem, 2.7vw, 2.0rem);
       font-weight: 700;
-      letter-spacing: 0.04em;
       color: #fff;
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    .lock-pill {
+    .ballpark-pill {
       font-family: 'DM Sans', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      background: rgba(200, 151, 58, 0.2);
-      color: var(--gold);
-      border: 1px solid rgba(200, 151, 58, 0.45);
-      padding: 3px 8px;
+      background: rgba(30, 107, 69, 0.35);
+      color: #8CE0B5;
+      border: 1px solid #3D996B;
+      padding: 3px 9px;
       border-radius: 99px;
     }
-    .locked-sub-hint {
-      font-size: 0.79rem;
+    .ballpark-sub-hint {
+      font-size: 0.78rem;
       color: #D4D0C8;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     /* Unlocked Side-by-Side Showroom vs Factory Comparison */
@@ -996,14 +997,38 @@
       margin-bottom: 3px;
     }
 
+    .spec-wrap {
+      position: relative;
+      margin-bottom: 15px;
+    }
     .spec-breakdown {
       border-top: 1px solid rgba(255,255,255,0.12);
       border-bottom: 1px solid rgba(255,255,255,0.12);
       padding: 11px 0;
-      margin-bottom: 15px;
       font-size: 0.82rem;
       display: grid;
       gap: 6px;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .spec-breakdown.blurred {
+      filter: blur(4px);
+      opacity: 0.52;
+      user-select: none;
+      pointer-events: none;
+    }
+    .spec-lock-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(28, 28, 26, 0.45);
+      border-radius: 8px;
     }
     .spec-line {
       display: flex;
@@ -1070,6 +1095,24 @@
       color: #B8B3A8;
       text-align: center;
       margin-top: 8px;
+    }
+
+    /* 3-Step Next Steps Strip */
+    .next-steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+      font-size: 0.71rem;
+      color: #D4D0C8;
+    }
+    .next-steps-strip strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.73rem;
     }
 
     .cta-stack {
@@ -1687,25 +1730,25 @@
           <div id="advisor-text">Fully Modular + Merino Marine Board builds every lower and upper cabinet box in uniform 100% moisture-resistant structural board—our most popular choice for new homes.</div>
         </div>
 
-        <!-- Final Estimate Range Card (Hard Price Gate + Side-by-Side Showroom Anchor) -->
+        <!-- TWO-STAGE VALUE EXCHANGE QUOTE CARD -->
         <div class="quote-card" id="quote-card-anchor">
           <div class="quote-top-row">
-            <span class="quote-kicker">Estimated Factory-Direct Investment</span>
+            <span class="quote-kicker" id="quote-kicker-label">Instant Ballpark Factory Estimate</span>
             <button type="button" class="pin-btn hidden" id="pin-spec-btn" onclick="pinCurrentSpec()">Pin Spec A to Compare</button>
           </div>
 
-          <!-- LOCKED STATE PRICE DISPLAY -->
-          <div class="locked-price-box" id="locked-price-box">
-            <div class="masked-amount">
-              <span>₹ ••,••• – ₹ ••,•••</span>
-              <span class="lock-pill">🔒 Locked</span>
+          <!-- STAGE 1: INSTANT BALLPARK RANGE (VISIBLE IMMEDIATELY) -->
+          <div class="ballpark-box" id="ballpark-price-box">
+            <div class="ballpark-amount">
+              <span id="ballpark-range-text">₹1.15L – ₹1.45L</span>
+              <span class="ballpark-pill">Live Ballpark</span>
             </div>
-            <div class="locked-sub-hint">
-              Your custom Sanganer factory estimate &amp; Jaipur showroom price comparison are ready below.
+            <div class="ballpark-sub-hint">
+              Updates live as you adjust layout, board grade &amp; drawers. Unlock exact rupee quote &amp; itemized SKU breakdown below.
             </div>
           </div>
 
-          <!-- UNLOCKED STATE: SIDE-BY-SIDE SHOWROOM VS FACTORY COMPARISON -->
+          <!-- STAGE 2: UNLOCKED SIDE-BY-SIDE SHOWROOM VS FACTORY COMPARISON -->
           <div class="compare-price-grid hidden" id="unlocked-compare-grid">
             <div class="retail-box">
               <div class="retail-label">Typical Jaipur Showroom</div>
@@ -1713,7 +1756,7 @@
               <div class="retail-note">Incl. retail &amp; designer markup</div>
             </div>
             <div class="factory-box">
-              <div class="factory-label">Your Direct Factory Quote</div>
+              <div class="factory-label">Your Exact Factory Quote</div>
               <div class="quote-range" id="quote-range">₹1,23,000 – ₹1,36,000</div>
               <div class="factory-save-tag" id="factory-save-tag">You save ~₹65,500 (36%)</div>
             </div>
@@ -1750,32 +1793,44 @@
             <div id="pinned-details" style="color:#F5EFE6;"></div>
           </div>
 
-          <div class="spec-breakdown" id="spec-breakdown"></div>
+          <!-- ITEMIZED SPEC & HARDWARE BREAKDOWN (BLURRED UNTIL STAGE 2 UNLOCK) -->
+          <div class="spec-wrap">
+            <div class="spec-breakdown blurred" id="spec-breakdown"></div>
+            <div class="spec-lock-overlay" id="spec-lock-overlay">
+              🔒 Itemized SKU Breakdown, Showroom Comparison &amp; Free 2D Layout Pass Locked Below
+            </div>
+          </div>
 
-          <!-- HARD PRICE GATE FORM (VISIBLE UNTIL UNLOCKED) -->
+          <!-- STAGE 2 UNLOCK GATE FORM (VISIBLE UNTIL UNLOCKED) -->
           <div class="unlock-gate-box" id="unlock-gate-box">
-            <div class="unlock-gate-title">Unlock Exact Factory Quote &amp; Showroom Savings</div>
-            <div class="unlock-gate-sub">Enter your WhatsApp number to reveal your rupee range instantly on screen.</div>
+            <div class="unlock-gate-title">Unlock Exact Rupee Quote &amp; Itemized SKU Sheet</div>
+            <div class="unlock-gate-sub">Enter your WhatsApp number to reveal your exact ±5% factory price, showroom savings, and free 2D layout + Sanganer factory visit pass.</div>
             <div class="unlock-inputs">
               <input type="text" id="cust-name" placeholder="Your Name (e.g., Rahul)" oninput="updateAll()" />
               <input type="tel" id="cust-phone" placeholder="10-Digit Mobile *" oninput="clearPhoneError(); updateAll();" />
             </div>
-            <div id="phone-error" class="field-error-msg hidden" style="margin-bottom: 9px;">Please enter your real 10-digit WhatsApp mobile number to unlock your quote.</div>
+            <div id="phone-error" class="field-error-msg hidden" style="margin-bottom: 9px;">Please enter your real 10-digit WhatsApp mobile number to unlock your itemized quote.</div>
             <button type="button" class="unlock-btn" onclick="unlockFactoryQuote()">
-              <span>Unlock Instant Factory Quote →</span>
+              <span>Unlock Exact Quote &amp; SKU Breakdown →</span>
             </button>
-            <div class="unlock-trust-note">Instant on-screen reveal • Zero spam • Eligible for Free Sanganer Factory Visit</div>
+            <div class="unlock-trust-note">Instant on-screen reveal • Zero spam • Free 2D Layout + Sanganer Factory Pass</div>
           </div>
 
           <!-- POST-UNLOCK ACTIONS (HIDDEN UNTIL UNLOCKED) -->
           <div class="cta-stack hidden" id="post-unlock-actions">
-            <div class="unlocked-badge" id="unlocked-badge-text">✓ Quote Unlocked — Adjust any size or finish above to see live rupee updates</div>
+            <div class="unlocked-badge" id="unlocked-badge-text">✓ Full SKU Breakdown Unlocked — Adjust any size or finish above for live rupee updates</div>
             <button type="button" id="wa-share-btn" class="wa-btn" onclick="submitToWhatsApp()">
-              <span>Send Spec on WhatsApp →</span>
+              <span>Send Spec &amp; Claim 2D Layout on WhatsApp →</span>
             </button>
             <button type="button" id="copy-family-btn" class="copy-btn" onclick="copyEstimateForFamily()">
               Copy Estimate Summary to Share with Family
             </button>
+          </div>
+
+          <div class="next-steps-strip">
+            <div><strong>1. Instant Quote</strong>Exact ±5% SKU range</div>
+            <div><strong>2. Free Site Visit</strong>Laser measurement in Jaipur</div>
+            <div><strong>3. 24-Hr Final BOQ</strong>Locked rupee-to-rupee quote</div>
           </div>
 
           <div class="warranty-strip">
@@ -1938,6 +1993,17 @@
 
     function formatINR(num) {
       return '₹' + Math.round(num).toLocaleString('en-IN');
+    }
+
+    function formatBallparkLakhs(totalExact) {
+      const broadLow = Math.max(15000, Math.floor((totalExact * 0.88) / 5000) * 5000);
+      const broadHigh = Math.ceil((totalExact * 1.12) / 5000) * 5000;
+      if (broadHigh < 100000) {
+        return `₹${Math.round(broadLow / 1000)}K – ₹${Math.round(broadHigh / 1000)}K`;
+      }
+      const lowL = (broadLow / 100000).toFixed(2).replace(/\.00$/, '');
+      const highL = (broadHigh / 100000).toFixed(2).replace(/\.00$/, '');
+      return `₹${lowL}L – ₹${highL}L`;
     }
 
     function highlightHomePreset(presetKey) {
@@ -3023,6 +3089,7 @@
       const lowBand = Math.round((totalExact * 0.95) / 1000) * 1000;
       const highBand = Math.round((totalExact * 1.05) / 1000) * 1000;
       const rangeText = `${formatINR(lowBand)} – ${formatINR(highBand)}`;
+      const ballparkText = formatBallparkLakhs(totalExact);
 
       const retailBenchmark = Math.round((totalExact * 1.56) / 1000) * 1000;
       const savingsAmt = retailBenchmark - totalExact;
@@ -3035,15 +3102,20 @@
       document.getElementById('markup-score').textContent = savingsPct + '%';
       document.getElementById('markup-bar').style.width = Math.min(95, savingsPct * 2) + '%';
 
+      document.getElementById('ballpark-range-text').textContent = ballparkText;
       document.getElementById('retail-quote-amt').textContent = formatINR(retailBenchmark);
       document.getElementById('quote-range').textContent = rangeText;
       document.getElementById('factory-save-tag').textContent = `You save ~${formatINR(savingsAmt)} (${savingsPct}%)`;
       document.getElementById('quote-area-summary').textContent = areaSummary;
-      document.getElementById('spec-breakdown').innerHTML = breakdownHTML;
 
-      const lockedBox = document.getElementById('locked-price-box');
+      const specEl = document.getElementById('spec-breakdown');
+      specEl.innerHTML = breakdownHTML;
+
+      const kickerLabel = document.getElementById('quote-kicker-label');
+      const ballparkBox = document.getElementById('ballpark-price-box');
       const unlockedCompare = document.getElementById('unlocked-compare-grid');
       const savingsPill = document.getElementById('savings-pill');
+      const specLockOverlay = document.getElementById('spec-lock-overlay');
       const unlockGateBox = document.getElementById('unlock-gate-box');
       const postUnlockActions = document.getElementById('post-unlock-actions');
       const pinBtn = document.getElementById('pin-spec-btn');
@@ -3053,9 +3125,12 @@
       const mobBtn = document.getElementById('mob-bar-btn');
 
       if (state.isUnlocked) {
-        lockedBox.classList.add('hidden');
+        kickerLabel.textContent = 'Exact Factory-Direct Investment';
+        ballparkBox.classList.add('hidden');
         unlockedCompare.classList.remove('hidden');
         savingsPill.classList.add('hidden');
+        specEl.classList.remove('blurred');
+        specLockOverlay.classList.add('hidden');
         unlockGateBox.classList.add('hidden');
         postUnlockActions.classList.remove('hidden');
         pinBtn.classList.remove('hidden');
@@ -3065,17 +3140,20 @@
         mobBtn.textContent = 'WhatsApp Spec →';
         mobBtn.classList.add('unlocked');
       } else {
-        lockedBox.classList.remove('hidden');
+        kickerLabel.textContent = 'Instant Ballpark Factory Estimate';
+        ballparkBox.classList.remove('hidden');
         unlockedCompare.classList.add('hidden');
         savingsPill.classList.remove('hidden');
         savingsPill.textContent = `Estimated ${savingsPct}% lower than traditional Jaipur retail showrooms`;
+        specEl.classList.add('blurred');
+        specLockOverlay.classList.remove('hidden');
         unlockGateBox.classList.remove('hidden');
         postUnlockActions.classList.add('hidden');
         pinBtn.classList.add('hidden');
 
-        mobMain.textContent = areaShort;
-        mobSub.textContent = `Save ~${savingsPct}% vs Showroom`;
-        mobBtn.textContent = 'Unlock Quote →';
+        mobMain.textContent = `Ballpark: ${ballparkText}`;
+        mobSub.textContent = `${areaShort} • Unlock exact quote`;
+        mobBtn.textContent = 'Unlock Exact Quote →';
         mobBtn.classList.remove('unlocked');
       }
 
@@ -3097,9 +3175,56 @@
       };
     }
 
-    // Initialize on load with Standard 3BHK L-Shape preset
+    function applyUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const preset = params.get('preset');
+      if (preset && ['2bhk', '3bhk', 'villa'].includes(preset)) {
+        applyHomePreset(preset);
+        return;
+      }
+
+      const mode = params.get('mode');
+      if (mode && ['kitchen', 'wardrobe', 'both'].includes(mode)) {
+        setMode(mode);
+      }
+
+      const ktype = params.get('ktype');
+      if (ktype && ['semi', 'fully'].includes(ktype)) {
+        setKitchenType(ktype);
+      }
+
+      const layout = params.get('layout');
+      if (layout && ['straight', 'lshape', 'parallel', 'ushape'].includes(layout)) {
+        setKitchenLayout(layout);
+      }
+
+      const wA = parseFloat(params.get('wA'));
+      const wB = parseFloat(params.get('wB'));
+      const wC = parseFloat(params.get('wC'));
+      if (!isNaN(wA) || !isNaN(wB) || !isNaN(wC)) {
+        setKitchenWallValues(
+          !isNaN(wA) ? wA : parseFloat(document.getElementById('k-wallA-num').value),
+          !isNaN(wB) ? wB : parseFloat(document.getElementById('k-wallB-num').value),
+          !isNaN(wC) ? wC : parseFloat(document.getElementById('k-wallC-num').value)
+        );
+      }
+
+      const finish = params.get('finish');
+      if (finish && ['laminate', 'acrylic', 'pu'].includes(finish)) {
+        setFinish(finish);
+      }
+
+      const board = params.get('board');
+      if (board && ['hybrid', 'merino', 'bwp'].includes(board)) {
+        setBoard(board);
+      }
+    }
+
+    // Initialize on load with Standard 3BHK L-Shape preset, then override with any URL params
     syncWardrobeDrawersForWidth(3);
     applyHomePreset('3bhk');
+    applyUrlParams();
+    updateAll();
   </script>
 </body>
 </html>
